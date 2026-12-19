@@ -14,7 +14,7 @@ Allt om varorna står i **`docs/produkter.json`**. Det är den enda filen du beh
    - `pris`: pris i kronor, t.ex. `39` eller `39.90`. Står det `null` visas "Pris kommer snart" och varan går inte att köpa.
    - `protein_g`, `vikt_g`: gram protein och vikt per påse.
    - `ilager`: `false` visar "Slut" och stoppar köp.
-   - `farg`: smakens neonfärg, t.ex. `"#C6FF3D"`.
+   - `farg`: smakens starka färg (t.ex. `"#FF8A5C"`), `pastell`: påsens ljusa färg, `frukt`: vilken frukt som ritas på påsen (`persika`, `apple`, `hallon` eller `citron`).
    - `kort`, `beskrivning`, `ingredienser`, `allergener`, `naring`: texterna i produktrutan. Ingredienser, allergener och näringsvärde måste enligt lag finnas med innan kunden köper.
 3. Ny smak: kopiera en hel produkt (från `{` till `},`), klistra in den och byt `id` (små bokstäver och bindestreck, t.ex. `"sur-cola"`), namn och färg.
 4. Spara (Commit changes). Sidan är uppdaterad efter någon minut.

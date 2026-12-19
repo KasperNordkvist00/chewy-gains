@@ -1,5 +1,5 @@
 {
-  "_hjalp": "Här ligger alla varor. Ändra, lägg till eller ta bort en produkt genom att redigera listan nedan. pris = kronor (t.ex. 39 eller 39.90). null = inte bestämt ännu: då visas 'Pris kommer snart' och varan går inte att köpa. farg = smakens neonfärg. ilager = false visar 'Slut för tillfället'. Läs README.md för mer.",
+  "_hjalp": "Här ligger alla varor. Ändra, lägg till eller ta bort en produkt genom att redigera listan nedan. pris = kronor (t.ex. 39 eller 39.90). null = inte bestämt ännu: då visas 'Pris kommer snart' och varan går inte att köpa. farg = smakens starka färg, pastell = påsens ljusa färg, frukt = vilken frukt som ritas (persika, apple, hallon, citron). ilager = false visar 'Slut för tillfället'. Läs README.md för mer.",
   "valuta": "SEK",
   "frakt": {
     "pris": 49,
@@ -8,54 +8,10 @@
   },
   "produkter": [
     {
-      "id": "surt-apple",
-      "namn": "Surt äpple",
+      "id": "persikoringar",
+      "namn": "Persikoringar",
       "typ": "pase",
-      "farg": "#C6FF3D",
-      "pris": 39,
-      "protein_g": 23,
-      "vikt_g": 100,
-      "ilager": true,
-      "kort": "Syrligt grönt äpple som biter tillbaka.",
-      "beskrivning": "[BESKRIVNING: hur smakar den, hur känns den?]",
-      "ingredienser": "[INGREDIENSER, allergener i fetstil]",
-      "allergener": "[ALLERGENER]",
-      "naring": {
-        "energi_kcal": null,
-        "fett_g": null,
-        "kolhydrater_g": null,
-        "varav_socker_g": null,
-        "protein_g": 23,
-        "salt_g": null
-      }
-    },
-    {
-      "id": "surt-hallon",
-      "namn": "Surt hallon",
-      "typ": "pase",
-      "farg": "#FF4D8D",
-      "pris": 39,
-      "protein_g": 23,
-      "vikt_g": 100,
-      "ilager": true,
-      "kort": "Surt, rosa och segt hela vägen.",
-      "beskrivning": "[BESKRIVNING]",
-      "ingredienser": "[INGREDIENSER]",
-      "allergener": "[ALLERGENER]",
-      "naring": {
-        "energi_kcal": null,
-        "fett_g": null,
-        "kolhydrater_g": null,
-        "varav_socker_g": null,
-        "protein_g": 23,
-        "salt_g": null
-      }
-    },
-    {
-      "id": "persika",
-      "namn": "Persika",
-      "typ": "pase",
-      "farg": "#FF8A1F",
+      "farg": "#FF8A5C",
       "pris": 39,
       "protein_g": 23,
       "vikt_g": 100,
@@ -71,18 +27,44 @@
         "varav_socker_g": null,
         "protein_g": 23,
         "salt_g": null
-      }
+      },
+      "pastell": "#FFD3C2",
+      "frukt": "persika"
     },
     {
-      "id": "bla-hallon",
-      "namn": "Blå hallon",
+      "id": "surt-apple",
+      "namn": "Surt äpple",
       "typ": "pase",
-      "farg": "#3DD6FF",
+      "farg": "#7CC24E",
       "pris": 39,
       "protein_g": 23,
       "vikt_g": 100,
       "ilager": true,
-      "kort": "Blått, surt och omöjligt att sluta med.",
+      "kort": "Syrligt grönt äpple som biter tillbaka.",
+      "beskrivning": "[BESKRIVNING: hur smakar den, hur känns den?]",
+      "ingredienser": "[INGREDIENSER, allergener i fetstil]",
+      "allergener": "[ALLERGENER]",
+      "naring": {
+        "energi_kcal": null,
+        "fett_g": null,
+        "kolhydrater_g": null,
+        "varav_socker_g": null,
+        "protein_g": 23,
+        "salt_g": null
+      },
+      "pastell": "#D4F0B0",
+      "frukt": "apple"
+    },
+    {
+      "id": "surt-hallon",
+      "namn": "Surt hallon",
+      "typ": "pase",
+      "farg": "#F06A8A",
+      "pris": 39,
+      "protein_g": 23,
+      "vikt_g": 100,
+      "ilager": true,
+      "kort": "Surt, rosa och segt hela vägen.",
       "beskrivning": "[BESKRIVNING]",
       "ingredienser": "[INGREDIENSER]",
       "allergener": "[ALLERGENER]",
@@ -93,18 +75,44 @@
         "varav_socker_g": null,
         "protein_g": 23,
         "salt_g": null
-      }
+      },
+      "pastell": "#FFC6D6",
+      "frukt": "hallon"
+    },
+    {
+      "id": "sur-citron",
+      "namn": "Sur citron",
+      "typ": "pase",
+      "farg": "#F2C230",
+      "pris": 39,
+      "protein_g": 23,
+      "vikt_g": 100,
+      "ilager": true,
+      "kort": "Citron så sur att ögonen kisar.",
+      "beskrivning": "[BESKRIVNING]",
+      "ingredienser": "[INGREDIENSER]",
+      "allergener": "[ALLERGENER]",
+      "naring": {
+        "energi_kcal": null,
+        "fett_g": null,
+        "kolhydrater_g": null,
+        "varav_socker_g": null,
+        "protein_g": 23,
+        "salt_g": null
+      },
+      "pastell": "#FFF0A3",
+      "frukt": "citron"
     },
     {
       "id": "mixpaket",
       "namn": "Mixpaket – alla smaker",
       "typ": "paket",
-      "farg": "#FFFFFF",
+      "farg": "#2B1B17",
       "innehall": [
+        "persikoringar",
         "surt-apple",
         "surt-hallon",
-        "persika",
-        "bla-hallon"
+        "sur-citron"
       ],
       "pris": 139,
       "protein_g": 92,
@@ -114,7 +122,8 @@
       "beskrivning": "[BESKRIVNING]",
       "ingredienser": "Se varje smak.",
       "allergener": "Se varje smak.",
-      "naring": null
+      "naring": null,
+      "pastell": "#F7F4EF"
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  // the checkout worker (see worker/index.js); the shop itself is served by GitHub Pages from docs/
+  "name": "chewy-gains-kassa",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01"
+}

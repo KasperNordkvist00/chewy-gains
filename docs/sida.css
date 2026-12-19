@@ -1,0 +1,8 @@
+/* text pages: terms, privacy, thank you */
+.doc{max-width:760px;margin:0 auto;padding:60px 20px 80px}
+.doc h1{font-size:clamp(40px,7vw,64px);margin-bottom:24px}
+.doc h2{font-size:24px;margin:36px 0 10px}
+.doc p,.doc li{color:#C9C9D0}
+.doc .note{border:1px solid #FF8A1F;background:#1E140B;border-radius:14px;padding:14px 18px;color:#FFD2A8}
+.doc .back{display:inline-flex;margin-bottom:30px;color:var(--muted);text-decoration:none;font-weight:600}
+.doc .back:hover{color:var(--ink)}

@@ -1,0 +1,87 @@
+{
+  "_hjalp": "Här ligger alla varor. Ändra, lägg till eller ta bort en produkt genom att redigera listan nedan. pris = kronor (t.ex. 39 eller 39.90). null = inte bestämt ännu: då visas 'Pris kommer snart' och varan går inte att köpa. farg = smakens neonfärg. ilager = false visar 'Slut för tillfället'. Läs README.md för mer.",
+  "valuta": "SEK",
+  "frakt": {
+    "pris": null,
+    "fritt_over": null,
+    "text": "Skickas med [FRAKTBOLAG] inom [X] arbetsdagar"
+  },
+  "produkter": [
+    {
+      "id": "surt-apple",
+      "namn": "Surt äpple",
+      "typ": "pase",
+      "farg": "#C6FF3D",
+      "pris": null,
+      "protein_g": null,
+      "vikt_g": null,
+      "ilager": true,
+      "kort": "Syrligt grönt äpple som biter tillbaka.",
+      "beskrivning": "[BESKRIVNING: hur smakar den, hur känns den?]",
+      "ingredienser": "[INGREDIENSER, allergener i fetstil]",
+      "allergener": "[ALLERGENER]",
+      "naring": { "energi_kcal": null, "fett_g": null, "kolhydrater_g": null, "varav_socker_g": null, "protein_g": null, "salt_g": null }
+    },
+    {
+      "id": "surt-hallon",
+      "namn": "Surt hallon",
+      "typ": "pase",
+      "farg": "#FF4D8D",
+      "pris": null,
+      "protein_g": null,
+      "vikt_g": null,
+      "ilager": true,
+      "kort": "Surt, rosa och segt hela vägen.",
+      "beskrivning": "[BESKRIVNING]",
+      "ingredienser": "[INGREDIENSER]",
+      "allergener": "[ALLERGENER]",
+      "naring": { "energi_kcal": null, "fett_g": null, "kolhydrater_g": null, "varav_socker_g": null, "protein_g": null, "salt_g": null }
+    },
+    {
+      "id": "persika",
+      "namn": "Persika",
+      "typ": "pase",
+      "farg": "#FF8A1F",
+      "pris": null,
+      "protein_g": null,
+      "vikt_g": null,
+      "ilager": true,
+      "kort": "Söta persikoringar med surt pulver.",
+      "beskrivning": "[BESKRIVNING]",
+      "ingredienser": "[INGREDIENSER]",
+      "allergener": "[ALLERGENER]",
+      "naring": { "energi_kcal": null, "fett_g": null, "kolhydrater_g": null, "varav_socker_g": null, "protein_g": null, "salt_g": null }
+    },
+    {
+      "id": "bla-hallon",
+      "namn": "Blå hallon",
+      "typ": "pase",
+      "farg": "#3DD6FF",
+      "pris": null,
+      "protein_g": null,
+      "vikt_g": null,
+      "ilager": true,
+      "kort": "Blått, surt och omöjligt att sluta med.",
+      "beskrivning": "[BESKRIVNING]",
+      "ingredienser": "[INGREDIENSER]",
+      "allergener": "[ALLERGENER]",
+      "naring": { "energi_kcal": null, "fett_g": null, "kolhydrater_g": null, "varav_socker_g": null, "protein_g": null, "salt_g": null }
+    },
+    {
+      "id": "mixpaket",
+      "namn": "Mixpaket – alla smaker",
+      "typ": "paket",
+      "farg": "#FFFFFF",
+      "innehall": ["surt-apple", "surt-hallon", "persika", "bla-hallon"],
+      "pris": null,
+      "protein_g": null,
+      "vikt_g": null,
+      "ilager": true,
+      "kort": "En påse av varje smak. Hitta din favorit.",
+      "beskrivning": "[BESKRIVNING]",
+      "ingredienser": "Se varje smak.",
+      "allergener": "Se varje smak.",
+      "naring": null
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integritetspolicy – Chewy Gains</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="sida.css">
+</head>
+<body>
+<main class="doc">
+<a class="back" href="./">← Till butiken</a>
+<h1>Integritetspolicy</h1>
+<p class="note">Mall: läs igenom och fyll i det som står inom [hakparentes].</p>
+
+<h2>Vem ansvarar</h2>
+<p><span data-co="namn">[FÖRETAGSNAMN]</span> (<span data-co="orgnr">[ORG.NR]</span>) är personuppgiftsansvarig. Kontakt: <span data-co="epost">[E-POST]</span>.</p>
+
+<h2>Vad vi sparar och varför</h2>
+<p>När du handlar sparar vi namn, adress, e-post, telefonnummer och vad du köpt, för att kunna skicka din order och följa bokföringslagen. Betalningen sköts av Stripe, så vi ser aldrig dina kortuppgifter. Stripe behandlar dina uppgifter enligt sin egen integritetspolicy.</p>
+<p>Varukorgen sparas bara i din egen webbläsare tills du betalar eller tömmer den. Sidan använder inga spårningskakor och ingen annonsering.</p>
+
+<h2>Hur länge</h2>
+<p>Orderuppgifter sparas i sju år enligt bokföringslagen. Annat raderar vi när det inte längre behövs.</p>
+
+<h2>Dina rättigheter</h2>
+<p>Du kan be om att få se, rätta eller radera dina uppgifter genom att mejla oss. Är du missnöjd kan du klaga hos Integritetsskyddsmyndigheten (IMY), imy.se.</p>
+</main>
+<script src="config.js"></script>
+<script>document.querySelectorAll('[data-co]').forEach(e=>{const v=(window.CG_CONFIG.foretag||{})[e.dataset.co];if(v)e.textContent=v})</script>
+</body>
+</html>

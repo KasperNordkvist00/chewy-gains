@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chewy Gains – surt, segt proteingodis</title>
+<meta name="description" content="Chewy Gains är surt och segt proteingodis. Fyra smaker, mixpaket och snabb leverans. Betala med kort, Apple Pay, Google Pay eller Klarna.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Chewy Gains – surt, segt proteingodis">
+<meta property="og:description" content="Fyra sura smaker med protein. Handla direkt på sidan.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#smaker">Hoppa till smakerna</a>
+
+<!-- the moving background: glow that takes the colour of the section you are in, a neon grid and floating sweets -->
+<div class="bg" aria-hidden="true">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="grid"></div>
+  <div class="floaters" id="floaters"></div>
+  <div class="noise"></div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Chewy Gains, till början">
+    <span class="brand-bear" data-mascot></span>
+    <span class="brand-word">Chewy<br>Gains</span>
+  </a>
+  <nav class="nav" aria-label="Huvudmeny">
+    <a href="#smaker">Smaker</a>
+    <a href="#mix">Mixpaket</a>
+    <a href="#varfor">Varför</a>
+    <a href="#fragor">Frågor</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Öppna varukorgen" aria-controls="cart">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V6a3 3 0 0 1 6 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Varukorg</span><b class="cart-count" id="cartCount">0</b>
+  </button>
+</header>
+
+<main>
+  <section class="hero" data-tint="#C6FF3D">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="dot"></span> Proteingodis</p>
+      <h1 class="hero-title"><span class="line">Surt.</span><span class="line">Segt.</span><span class="line neon">Protein.</span></h1>
+      <p class="lead">Godis som smakar som godis, med protein i varje påse. Fyra sura smaker, gjorda för dig som tränar och för dig som bara vill ha något gott.</p>
+      <div class="hero-cta">
+        <a class="btn btn-neon" href="#smaker">Handla smakerna</a>
+        <a class="btn btn-ghost" href="#mix">Ta mixpaketet</a>
+      </div>
+      <ul class="hero-facts" id="heroFacts"></ul>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <div class="ring"></div>
+      <div class="hero-bag" id="heroBag"></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section class="section" id="smaker" data-tint="#FF4D8D">
+    <header class="section-head">
+      <p class="eyebrow">Smakerna</p>
+      <h2>Välj din favorit</h2>
+      <p class="muted">Klicka på en påse för innehåll och näringsvärde.</p>
+    </header>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="section mix" id="mix" data-tint="#FF8A1F">
+    <div class="mix-card reveal" id="mixCard"></div>
+  </section>
+
+  <section class="section" id="varfor" data-tint="#3DD6FF">
+    <header class="section-head">
+      <p class="eyebrow">Varför Chewy Gains</p>
+      <h2>Byggt för gains. Gjort för smaken.</h2>
+    </header>
+    <div class="why">
+      <article class="why-card reveal"><span class="why-num">01</span><h3>Surt &amp; segt</h3><p>Riktigt godis med sur yta och seg tugga, inte en proteinbar i förklädnad.</p></article>
+      <article class="why-card reveal"><span class="why-num">02</span><h3><span data-protein-text>Protein i varje påse</span></h3><p>Ett enkelt sätt att få i sig lite extra protein mellan passen.</p></article>
+      <article class="why-card reveal"><span class="why-num">03</span><h3>Fyra smaker</h3><p>Äpple, hallon, persika och blå hallon. Eller alla fyra i mixpaketet.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="fragor" data-tint="#C6FF3D">
+    <header class="section-head">
+      <p class="eyebrow">Frågor &amp; svar</p>
+      <h2>Bra att veta</h2>
+    </header>
+    <div class="faq">
+      <details class="reveal"><summary>Hur betalar jag?</summary><p>Med kort (Visa, Mastercard), Apple Pay, Google Pay eller Klarna. Betalningen sker hos Stripe, så vi ser aldrig dina kortuppgifter.</p></details>
+      <details class="reveal"><summary>Hur snabbt kommer paketet?</summary><p data-frakt-text>[FRAKT: hur och hur snabbt ni skickar]</p></details>
+      <details class="reveal"><summary>Vad kostar frakten?</summary><p data-frakt-pris>[FRAKTPRIS]</p></details>
+      <details class="reveal"><summary>Kan jag ångra mitt köp?</summary><p>Ja, inom 14 dagar för oöppnade påsar. Läs mer i våra <a href="kopvillkor.html">köpvillkor</a>.</p></details>
+      <details class="reveal"><summary>Vad innehåller godiset?</summary><p>Ingredienser, allergener och näringsvärde finns under varje smak. Klicka på en påse ovan.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><span class="brand-bear" data-mascot></span><b>Chewy Gains</b></div>
+  <div class="foot-cols">
+    <div><h4>Handla</h4><a href="#smaker">Smaker</a><a href="#mix">Mixpaket</a><a href="#fragor">Frågor</a></div>
+    <div><h4>Info</h4><a href="kopvillkor.html">Köpvillkor</a><a href="integritet.html">Integritetspolicy</a></div>
+    <div><h4>Kontakt</h4><span data-co="epost"></span><span data-co="telefon"></span><a data-insta hidden>Instagram</a></div>
+    <div><h4>Företag</h4><span data-co="namn"></span><span data-co="orgnr"></span><span data-co="adress"></span></div>
+  </div>
+  <p class="pay">Säker betalning via Stripe · Kort · Apple Pay · Google Pay · Klarna</p>
+</footer>
+
+<!-- varukorgen -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Varukorg" aria-hidden="true">
+  <div class="cart-head"><h2>Varukorg</h2><button class="icon-btn" id="cartClose" aria-label="Stäng varukorgen">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="row"><span>Varor</span><b id="cartSub">0 kr</b></div>
+    <div class="row"><span>Frakt</span><b id="cartShip">–</b></div>
+    <div class="row total"><span>Totalt</span><b id="cartTotal">0 kr</b></div>
+    <button class="btn btn-neon wide" id="checkoutBtn">Till kassan</button>
+    <p class="cart-note" id="cartNote" role="status"></p>
+  </div>
+</aside>
+
+<!-- en produkt: innehåll och näring -->
+<dialog class="pdlg" id="pdlg" aria-labelledby="pdName">
+  <div class="pdlg-inner" id="pdBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

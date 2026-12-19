@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köpvillkor – Chewy Gains</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="sida.css">
+</head>
+<body>
+<main class="doc">
+<a class="back" href="./">← Till butiken</a>
+<h1>Köpvillkor</h1>
+<p class="note">Mall: läs igenom och fyll i det som står inom [hakparentes] innan ni börjar sälja. Konsumentverket har en bra guide för e-handlare.</p>
+
+<h2>Säljare</h2>
+<p><span data-co="namn">[FÖRETAGSNAMN]</span>, <span data-co="orgnr">[ORG.NR]</span>, <span data-co="adress">[ADRESS]</span>. Kontakt: <span data-co="epost">[E-POST]</span>, <span data-co="telefon">[TELEFON]</span>.</p>
+
+<h2>Priser och betalning</h2>
+<p>Alla priser är i svenska kronor och inklusive moms. Frakten visas i varukorgen innan du betalar. Du betalar med kort, Apple Pay, Google Pay eller Klarna via vår betalleverantör Stripe. Köpet är bindande när betalningen har gått igenom, och du får en bekräftelse på e-post.</p>
+
+<h2>Leverans</h2>
+<p>Vi skickar till adresser i Sverige med [FRAKTBOLAG]. Normal leveranstid är [X] arbetsdagar. Om en vara är försenad hör vi av oss.</p>
+
+<h2>Ångerrätt</h2>
+<p>Du har 14 dagars ångerrätt enligt lagen om distansavtal, räknat från dagen du tog emot varan. Ångerrätten gäller oöppnade påsar: livsmedel vars förpackning har brutits kan inte returneras av hälso- och hygienskäl. Meddela oss på <span data-co="epost">[E-POST]</span> att du vill ångra köpet. Du betalar returfrakten. Vi betalar tillbaka inom 14 dagar efter att vi fått tillbaka varan.</p>
+
+<h2>Reklamation</h2>
+<p>Är en vara felaktig när den kommer fram har du rätt att reklamera enligt konsumentköplagen. Kontakta oss inom skälig tid efter att du upptäckt felet, gärna med en bild. Kontrollera bäst före-datum när du tar emot paketet.</p>
+
+<h2>Tvister</h2>
+<p>Om vi inte kommer överens kan du vända dig till Allmänna reklamationsnämnden (ARN), arn.se.</p>
+</main>
+<script src="config.js"></script>
+<script>document.querySelectorAll('[data-co]').forEach(e=>{const v=(window.CG_CONFIG.foretag||{})[e.dataset.co];if(v)e.textContent=e.dataset.co==='orgnr'?'org.nr '+v:v})</script>
+</body>
+</html>

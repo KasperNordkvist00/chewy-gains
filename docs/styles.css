@@ -176,10 +176,11 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:.95;margin:0;
 .pdlg{border:1px solid var(--line);border-radius:28px;background:var(--panel);color:var(--ink);padding:0;width:min(860px,calc(100% - 24px));max-height:calc(100svh - 40px)}
 .pdlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .pdlg-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:0}
+.pdlg-inner>*{min-width:0}
 .pd-art{display:grid;place-items:center;padding:30px;background:radial-gradient(circle at 50% 45%,var(--p),transparent 75%)}
 .pd-art svg{width:80%;height:auto}
 .pd-info{padding:30px;display:grid;gap:14px;align-content:start;position:relative}
-.pd-info h2{font-size:40px;padding-right:50px}
+.pd-info h2{font-size:clamp(26px,7vw,40px);padding-right:50px;overflow-wrap:anywhere}
 .pd-close{position:absolute;top:18px;right:18px}
 .pd-info h4{font:700 13px var(--body);letter-spacing:.14em;color:var(--muted);margin-top:6px}
 .pd-info p{margin:0;color:var(--muted)}

@@ -1,4 +1,4 @@
-/* Chewy Gains: the pastel candy-bag look from the logo sketches ("Godispåsar – en smak, en färg"), with motion.
+/* Tjewi: the pastel candy-bag look, one pattern and colour per flavour, with motion.
    --tint follows the section you are looking at (each flavour's strong colour). */
 :root{
   --bg:#F7F4EF;--panel:#FFFFFF;--panel2:#FBF8F3;--line:#E8DFD4;--ink:#2B1B17;--muted:#6E5A53;--on:#2B1B17;
@@ -36,8 +36,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:.95;margin:0;
   background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .top.scrolled{border-bottom-color:var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-bear{width:44px;height:44px;flex:none}
-.brand-word{font:400 17px/.9 var(--display);text-transform:uppercase}
+.brand-word{font:400 32px/1 var(--display);letter-spacing:-.5px;color:var(--ink)}
 .nav{display:flex;gap:6px;margin-left:auto}
 .nav a{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 14px;border-radius:999px;transition:color .2s,background .2s}
 .nav a:hover{color:var(--ink);background:var(--panel2)}
@@ -144,7 +143,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:.95;margin:0;
 
 /* ---------- footer ---------- */
 .foot{max-width:var(--max);margin:40px auto 0;padding:50px 20px 40px;border-top:1px solid var(--line)}
-.foot-brand{display:flex;align-items:center;gap:12px;font:400 22px var(--display);text-transform:uppercase;margin-bottom:30px}
+.foot-brand{display:flex;align-items:center;gap:12px;font:400 40px var(--display);letter-spacing:-.5px;margin-bottom:30px}
 .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .foot-cols div{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:15px}
 .foot-cols h4{font-size:15px;color:var(--ink);margin-bottom:4px}

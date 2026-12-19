@@ -11,5 +11,5 @@ window.CG_CONFIG = {
     epost: '[E-POST]',
     telefon: '[TELEFON]'
   },
-  instagram: '' // t.ex. 'https://instagram.com/chewygains'
+  instagram: '' // t.ex. 'https://instagram.com/tjewi'
 };

@@ -1,4 +1,4 @@
-// Chewy Gains checkout: takes the cart from the site and opens a Stripe Checkout payment page.
+// Tjewi checkout: takes the cart from the site and opens a Stripe Checkout payment page.
 // Prices are read from docs/produkter.json here, on the server, so nobody can change them in the browser.
 // Settings (Cloudflare → Workers → chewy-gains-kassa → Settings → Variables):
 //   STRIPE_SECRET_KEY  (secret)  your Stripe secret key, sk_live_… or sk_test_… while testing

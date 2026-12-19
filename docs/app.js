@@ -12,19 +12,8 @@ const kr = v => v == null ? null : (Math.round(v * 100) % 100 ? v.toFixed(2).rep
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ph = v => v == null || v === '' ? null : v; // null when a value is still a placeholder
 
-/* ---------- drawings: the mascot, the fruits and a bag (from "Godispåsar – en smak, en färg") ---------- */
+/* ---------- drawings: the fruits and a bag ---------- */
 const INK = '#2B1B17';
-// the round white gummy bear with pink cheeks, holding a dumbbell
-function mascotG() {
-  return `<circle cx="108" cy="70" r="27" fill="#fff"/><circle cx="212" cy="70" r="27" fill="#fff"/><circle cx="108" cy="70" r="13" fill="#FFB3C9"/><circle cx="212" cy="70" r="13" fill="#FFB3C9"/>
-  <circle cx="160" cy="128" r="78" fill="#fff"/><circle cx="114" cy="152" r="12" fill="#FFB3C9"/><circle cx="206" cy="152" r="12" fill="#FFB3C9"/>
-  <circle cx="136" cy="124" r="10" fill="${INK}"/><circle cx="184" cy="124" r="10" fill="${INK}"/><circle cx="139" cy="120" r="3" fill="#fff"/><circle cx="187" cy="120" r="3" fill="#fff"/>
-  <path d="M142 154 Q160 170 178 154" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
-  <rect x="66" y="244" width="188" height="16" rx="8" fill="${INK}"/><rect x="54" y="214" width="24" height="76" rx="9" fill="${INK}"/><rect x="36" y="228" width="18" height="48" rx="7" fill="${INK}"/>
-  <rect x="242" y="214" width="24" height="76" rx="9" fill="${INK}"/><rect x="266" y="228" width="18" height="48" rx="7" fill="${INK}"/>
-  <circle cx="124" cy="252" r="21" fill="#fff"/><circle cx="196" cy="252" r="21" fill="#fff"/>`;
-}
-function mascot() { return `<svg viewBox="0 0 320 320" aria-hidden="true">${mascotG()}</svg>`; }
 // one fruit per flavour, drawn in a 100×100 box
 const FRUIT = {
   persika: (a, b) => `<circle cx="50" cy="50" r="34" fill="none" stroke="#FFB347" stroke-width="22"/><path d="M16 50 A34 34 0 0 1 84 50" fill="none" stroke="#FF6F61" stroke-width="22"/>${[[30, 24], [62, 18], [80, 40], [20, 62], [48, 84], [76, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}`,
@@ -34,35 +23,45 @@ const FRUIT = {
 };
 const fruit = (k, x, y, s) => FRUIT[k] ? `<g transform="translate(${x} ${y}) scale(${s / 100})">${FRUIT[k]()}</g>` : '';
 const spark = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s / 20})" d="M10 0 12.5 7.5 20 10 12.5 12.5 10 20 7.5 12.5 0 10 7.5 7.5Z" fill="#fff"/>`;
-// a bag in the pastel style: stripe on top, fruits, mascot, wordmark, flavour pill, protein badge, wave at the bottom
+// each flavour's own pattern on its bag, drawn in the flavour's strong colour
+const PATTERN = {
+  persika: c => `<pattern id="ID" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="10" fill="none" stroke="${c}" stroke-width="6"/></pattern>`,
+  apple: c => `<pattern id="ID" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="11" height="26" fill="${c}"/></pattern>`,
+  hallon: c => `<pattern id="ID" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="6" fill="${c}"/><circle cx="23" cy="23" r="6" fill="${c}"/></pattern>`,
+  citron: c => `<pattern id="ID" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="${c}"/><rect x="20" y="20" width="20" height="20" fill="${c}"/></pattern>`,
+  mix: () => `<pattern id="ID" width="64" height="20" patternUnits="userSpaceOnUse">${['#FF8A5C', '#7CC24E', '#F06A8A', '#F2C230'].map((k, i) => `<rect x="${i * 16}" width="10" height="20" fill="${k}"/>`).join('')}</pattern>`
+};
+// a bag: the name big across the top, the flavour under it, a window with the sweets, a protein sticker and a wave at the bottom
 function bag(p, opts = {}) {
   const c = p.farg || '#FF8A5C', bgc = p.pastell || '#FFD3C2', prot = ph(p.protein_g), vikt = ph(p.vikt_g), id = 'b' + Math.random().toString(36).slice(2, 7);
-  const name = esc(p.typ === 'paket' ? 'Mixpaket' : p.namn).toUpperCase(), pillW = Math.max(130, name.length * 12.5 + 40);
-  const f = p.frukt, mixF = p.typ === 'paket' ? ['persika', 'apple', 'hallon', 'citron'] : null;
+  const mix = p.typ === 'paket', kind = mix ? 'mix' : (PATTERN[p.frukt] ? p.frukt : 'persika');
+  const name = esc(mix ? 'Mixpaket' : p.namn).toUpperCase(), fs = Math.min(32, Math.round(250 / (name.length * .74)));
+  const sweets = mix ? ['persika', 'apple', 'hallon', 'citron', 'apple', 'persika'] : Array(6).fill(kind);
+  const spots = [[78, 262, -12], [146, 252, 8], [214, 266, -4], [100, 330, 14], [170, 326, -10], [234, 338, 6]];
   return `<svg viewBox="0 0 300 480" ${opts.title ? `role="img" aria-label="${esc(p.namn)}"` : 'aria-hidden="true"'}>
   <defs><clipPath id="${id}"><path d="M24 0 H276 Q300 0 300 24 V446 Q300 480 266 480 H34 Q0 480 0 446 V24 Q0 0 24 0 Z"/></clipPath>
+  <clipPath id="${id}w"><rect x="34" y="216" width="232" height="168" rx="40"/></clipPath>
   <pattern id="${id}p" width="13" height="22" patternUnits="userSpaceOnUse"><rect width="10" height="22" fill="${c}"/></pattern>
-  <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <g clip-path="url(#${id})"><rect width="300" height="480" fill="${bgc}"/><rect width="300" height="22" fill="url(#${id}p)"/>
-  ${mixF ? fruit('persika', -22, 40, 96) + fruit('apple', 220, 100, 84) + fruit('hallon', 230, 270, 58) + fruit('citron', 20, 250, 56) : fruit(f, -22, 40, 96) + fruit(f, 232, 100, 84) + fruit(f, 222, 272, 56)}
-  ${spark(34, 196, 16)}${spark(218, 42, 12)}
-  <path d="M0 370 Q75 330 150 370 T300 370 V480 H0 Z" fill="${c}"/>
-  <path d="M42 40 Q60 240 48 440" stroke="url(#${id}s)" stroke-width="22" fill="none"/></g>
-  <g transform="translate(98 40) scale(.325)">${mascotG()}</g>
-  <text x="150" y="190" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="42" fill="${INK}">CHEWY</text>
-  <text x="150" y="230" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="42" fill="${INK}">GAINS</text>
-  <rect x="${150 - pillW / 2}" y="244" width="${pillW}" height="32" rx="16" fill="${INK}"/>
-  <text x="150" y="266" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="${bgc}">${name}</text>
-  <g transform="translate(70 434) rotate(-10)"><circle r="46" fill="#fff"/><text y="6" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="${prot != null && String(prot).length > 2 ? 22 : 26}" fill="${INK}">${prot != null ? prot + ' G' : '[X] G'}</text><text y="24" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="${INK}">PROTEIN</text></g>
-  <text x="278" y="436" text-anchor="end" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1" fill="${INK}">SURT &amp; SEGT</text>
-  <text x="278" y="454" text-anchor="end" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1" fill="${INK}">${vikt != null ? vikt + ' G' : '[VIKT] G'}</text>
+  ${PATTERN[kind](c).replace('id="ID"', `id="${id}m"`)}</defs>
+  <g clip-path="url(#${id})"><rect width="300" height="480" fill="${bgc}"/><rect width="300" height="480" fill="url(#${id}m)" opacity=".2"/>
+  <rect width="300" height="22" fill="url(#${id}p)"/>
+  <path d="M0 412 Q75 388 150 412 T300 412 V480 H0 Z" fill="${c}"/></g>
+  <text x="150" y="54" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="2" fill="${INK}">${prot != null ? prot + ' G' : '[X] G'} PROTEIN · SURT &amp; SEGT</text>
+  <text x="150" y="146" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="100" textLength="236" lengthAdjust="spacingAndGlyphs" fill="${INK}">tjewi</text>
+  <text x="150" y="194" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="${fs}" fill="${INK}">${name}</text>
+  <rect x="34" y="216" width="232" height="168" rx="40" fill="#fff" fill-opacity=".55"/>
+  <g clip-path="url(#${id}w)">${sweets.map((k, i) => `<g transform="rotate(${spots[i][2]} ${spots[i][0]} ${spots[i][1]})">${fruit(k, spots[i][0] - 30, spots[i][1] - 30, 60)}</g>`).join('')}
+  <path d="M60 380 L120 220" stroke="#fff" stroke-width="18" stroke-opacity=".45" stroke-linecap="round"/></g>
+  <rect x="34" y="216" width="232" height="168" rx="40" fill="none" stroke="#fff" stroke-width="4"/>
+  <g transform="translate(244 380) rotate(-10)"><circle r="40" fill="#fff"/><text y="5" text-anchor="middle" font-family="Titan One, Arial Black, sans-serif" font-size="${prot != null && String(prot).length > 2 ? 19 : 23}" fill="${INK}">${prot != null ? prot + ' G' : '[X] G'}</text><text y="21" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="10" letter-spacing="1" fill="${INK}">PROTEIN</text></g>
+  <text x="26" y="454" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1" fill="${INK}">PROTEINGODIS</text>
+  <text x="274" y="454" text-anchor="end" font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="13" letter-spacing="1" fill="${INK}">${vikt != null ? vikt + ' G' : '[VIKT] G'}</text>
   </svg>`;
 }
 
 /* ---------- content ---------- */
 function render() {
   const P = DATA.produkter, flavours = P.filter(p => p.typ !== 'paket'), mix = P.find(p => p.typ === 'paket');
-  document.querySelectorAll('[data-mascot]').forEach(e => e.innerHTML = mascot());
   $('heroBag').innerHTML = bag(flavours[0] || {}, { title: true });
   // facts under the headline: only those that are filled in
   const prot = flavours.map(p => ph(p.protein_g)).filter(v => v != null), price = P.map(p => ph(p.pris)).filter(v => v != null);
@@ -176,9 +175,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('cart').classList
 $('checkoutBtn').onclick = checkout;
 
 /* ---------- motion: the background follows the scroll ---------- */
-// the background's sweets: the flavours' fruits, translucent gummy bears and sparkles
+// the background's sweets: the flavours' fruits, and sparkles
 const SHAPES = {
-  bear: c => `<svg viewBox="0 0 100 120" width="100%" height="100%"><g fill="${c}" fill-opacity=".85"><circle cx="28" cy="22" r="13"/><circle cx="72" cy="22" r="13"/><circle cx="50" cy="38" r="26"/><ellipse cx="50" cy="82" rx="30" ry="32"/><circle cx="20" cy="66" r="10"/><circle cx="80" cy="66" r="10"/><circle cx="30" cy="110" r="11"/><circle cx="70" cy="110" r="11"/></g><ellipse cx="38" cy="30" rx="7" ry="4" fill="#fff" opacity=".55"/></svg>`,
   persika: () => `<svg viewBox="0 0 100 100" width="100%" height="100%">${FRUIT.persika()}</svg>`,
   apple: () => `<svg viewBox="0 0 100 100" width="100%" height="100%">${FRUIT.apple()}</svg>`,
   hallon: () => `<svg viewBox="0 0 100 100" width="100%" height="100%">${FRUIT.hallon()}</svg>`,
@@ -187,7 +185,7 @@ const SHAPES = {
 };
 const FL = [];
 function makeFloaters() {
-  const box = $('floaters'), cols = ['#FF8A5C', '#7CC24E', '#F06A8A', '#F2C230'], kinds = ['persika', 'bear', 'apple', 'spark', 'hallon', 'bear', 'citron', 'spark'];
+  const box = $('floaters'), cols = ['#FF8A5C', '#7CC24E', '#F06A8A', '#F2C230'], kinds = ['persika', 'apple', 'spark', 'hallon', 'citron', 'spark', 'apple', 'persika'];
   const n = innerWidth < 700 ? 9 : 16;
   for (let i = 0; i < n; i++) {
     const depth = .15 + Math.random() * .85, size = (kinds[i % kinds.length] === 'spark' ? 18 : 44) + depth * 50, c = cols[i % 4];

@@ -1,6 +1,6 @@
-# Chewy Gains
+# Tjewi
 
-Webbutiken för Chewy Gains, surt och segt proteingodis.
+Webbutiken för Tjewi, surt och segt proteingodis.
 
 - **Butiken** ligger i `docs/` och visas av GitHub Pages.
 - **Kassan** ligger i `worker/` och körs på Cloudflare (gratis). Den skapar betalsidan hos Stripe.
